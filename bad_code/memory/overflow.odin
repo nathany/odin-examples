@@ -8,5 +8,6 @@ main :: proc() {
 	defer free(raw)
 
 	buf := ([^]u8)(raw)
-	buf[135] = 42 // buffer overflow (note 128 didn't trigger ASan on macOS)
+	i: u64 = 135 // using an unsigned integer index would avoid buffer underruns
+	buf[i] = 42 // buffer overflow (note 128 didn't trigger ASan on macOS)
 }
