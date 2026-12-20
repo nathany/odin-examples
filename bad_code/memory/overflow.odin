@@ -1,3 +1,6 @@
+// On Windows:
+//    export ASAN_OPTIONS=windows_hook_rtl_allocators=true
+//
 // odin run -debug -sanitize:address -file overflow.odin
 package main
 
@@ -8,6 +11,8 @@ main :: proc() {
 	defer free(raw)
 
 	buf := ([^]u8)(raw)
-	i: u64 = 135 // using an unsigned integer index would avoid buffer underruns
-	buf[i] = 42 // buffer overflow (note buf[128] didn't trigger ASan on macOS)
+	buf[128] = 42 // sadly didn't trigger ASan on macOS or Windows
+
+	i: u64 = 135 // using an unsigned integer index would avoid buffer under runs
+	buf[i] = 42 // buffer overflow
 }
