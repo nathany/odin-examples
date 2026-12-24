@@ -1,6 +1,8 @@
 // On Windows:
 // clang -Wall -Wextra --analyze overflow.c
 // clang -Wall -Wextra -fsanitize=address -g -O0 overflow.c -o overflow.exe
+
+// cl /W4 /fsanitize=address /Zi /Od overflow.c /Fe:overflow.exe
 #include <stdlib.h>
 
 int main(void) {

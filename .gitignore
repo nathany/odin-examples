@@ -2,3 +2,4 @@
 *.pdb
 *.pdb.rdi
 *.dSYM
+*.obj
